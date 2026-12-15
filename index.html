@@ -2,65 +2,251 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <title>Pizzeria bella Napoli</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzeria Bella Napoli</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #141414;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1f1c18, #2c1e16);
+      border-bottom: 3px solid #d4a373;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      color: #faedcd;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #faedcd;
+      background-color: rgba(212, 163, 115, 0.15);
+      border: 1px solid #d4a373;
+      padding: 0.5rem 1.4rem;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #d4a373;
+      color: #141414;
+    }
+
+    .tm-main {
+      max-width: 900px;
+      margin: 2.5rem auto;
+      padding: 0 1.2rem;
+    }
+
+    .tm-tab-content {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 150px;
+    }
+
+    .tm-tab-content h2 {
+      font-size: 1.8rem;
+      color: #d4a373;
+      border-bottom: 2px solid #333;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .tm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .tm-list-item {
+      display: flex;
+      align-items: center;
+      background-color: #1f1f1f;
+      border: 1px solid #2e2e2e;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tm-list-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      border-color: #d4a373;
+    }
+
+    .tm-list-item-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background-color: #2b2b2b;
+    }
+
+    .tm-list-item-text {
+      padding: 1.2rem 1.5rem;
+      width: 100%;
+    }
+
+    .tm-list-item-name {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+
+    .tm-list-item-price {
+      color: #d4a373;
+      font-weight: bold;
+      font-size: 1.2rem;
+      background-color: rgba(212, 163, 115, 0.12);
+      padding: 0.2rem 0.7rem;
+      border-radius: 8px;
+    }
+
+    .tm-list-item-description {
+      color: #b5b5b5;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #777;
+      border-top: 1px solid #262626;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .tm-list-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .tm-list-item-img {
+        width: 100%;
+        height: 180px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header>
-    <h1>Pizzeria bella Napoli</h1>
+    <h1>🍕 Pizzeria Bella Napoli</h1>
     <nav>
-      <a href="#Pizze">Pizze</a> |
-      <a href="#Dolci">Dolci</a> |
+      <a href="#Pizze">Pizze</a>
+      <a href="#Dolci">Dolci</a>
       <a href="#Bevande">Bevande</a>
     </nav>
   </header>
 
-  <div class="tm-list-item">
-  <img src="img/pizza1.jpg" alt="Image" class="tm-list-item-img">
-  <div class="tm-black-bg tm-list-item-text">
-    <h3 class="tm-list-item-name">Pizza Margherita <span class="tm-list-item-price">€10.00</span></h3>
-    <p class="tm-list-item-description">Pomodoro, basilico e mozzarella di bufala.</p>
-  </div>
-</div>
-<div class="tm-list-item">
-  <img src="img/pizza2.jpg" alt="Image" class="tm-list-item-img">
-  <div class="tm-black-bg tm-list-item-text">
-    <h3 class="tm-list-item-name">Pizza diavola <span class="tm-list-item-price">€11.00</span></h3>
-    <p class="tm-list-item-description">Pomodoro, mozzarella di bufala e salame piccante.</p>
-  </div>
-</div>
+  <div class="tm-main">
+    <!-- elenco pizze -->
+    <div id="Pizze" class="tm-tab-content">
+      <h2>Pizze</h2>
+      <div class="tm-list">
+        <div class="tm-list-item">
+          <img src="img/pizza1.jpg" alt="Pizza Margherita" class="tm-list-item-img" onerror="this.style.display='none'">
+          <div class="tm-black-bg tm-list-item-text">
+            <h3 class="tm-list-item-name">Pizza Margherita <span class="tm-list-item-price">€10.00</span></h3>
+            <p class="tm-list-item-description">Pomodoro, basilico e mozzarella di bufala.</p>
+          </div>
+        </div>
+        <div class="tm-list-item">
+          <img src="img/pizza2.jpg" alt="Pizza Diavola" class="tm-list-item-img" onerror="this.style.display='none'">
+          <div class="tm-black-bg tm-list-item-text">
+            <h3 class="tm-list-item-name">Pizza Diavola <span class="tm-list-item-price">€11.00</span></h3>
+            <p class="tm-list-item-description">Pomodoro, mozzarella di bufala e salame piccante.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- elenco dolci -->
-    <div class="tm-list-item">
-  <img src="img/pastiera.jpg" alt="Image" class="tm-list-item-img">
-  <div class="tm-black-bg tm-list-item-text">
-    <h3 class="tm-list-item-name">Pastiera napoletana <span class="tm-list-item-price">€5.00</span></h3>
-    <p class="tm-list-item-description">Dalla ricetta originale di nonna Pasqualina.</p>
-  </div>
-</div>
-<div class="tm-list-item">
-  <img src="img/tiramisu.jpg" alt="Image" class="tm-list-item-img">
-  <div class="tm-black-bg tm-list-item-text">
-    <h3 class="tm-list-item-name">Tiramisuper <span class="tm-list-item-price">€5.50</span></h3>
-    <p class="tm-list-item-description">Rivisitazione con rinforzino alcolico.</p>
-  </div>
-</div>
+    <div id="Dolci" class="tm-tab-content">
+      <h2>Dolci</h2>
+      <div class="tm-list">
+        <div class="tm-list-item">
+          <img src="img/pastiera.jpg" alt="Pastiera napoletana" class="tm-list-item-img" onerror="this.style.display='none'">
+          <div class="tm-black-bg tm-list-item-text">
+            <h3 class="tm-list-item-name">Pastiera napoletana <span class="tm-list-item-price">€5.00</span></h3>
+            <p class="tm-list-item-description">Dalla ricetta originale di nonna Pasqualina.</p>
+          </div>
+        </div>
+        <div class="tm-list-item">
+          <img src="img/tiramisu.jpg" alt="Tiramisuper" class="tm-list-item-img" onerror="this.style.display='none'">
+          <div class="tm-black-bg tm-list-item-text">
+            <h3 class="tm-list-item-name">Tiramisuper <span class="tm-list-item-price">€5.50</span></h3>
+            <p class="tm-list-item-description">Rivisitazione con rinforzino alcolico.</p>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- elenco bevande -->
-    <div class="tm-list-item">
-  <img src="img/spuma.png" alt="Image" class="tm-list-item-img">
-  <div class="tm-black-bg tm-list-item-text">
-    <h3 class="tm-list-item-name">Spuma <span class="tm-list-item-price">€3.00</span></h3>
-    <p class="tm-list-item-description">Spuma chiara siciliana.</p>
+    <div id="Bevande" class="tm-tab-content">
+      <h2>Bevande</h2>
+      <div class="tm-list">
+        <div class="tm-list-item">
+          <img src="img/espresso.png" alt="Caffè Espresso" class="tm-list-item-img" onerror="this.style.display='none'">
+          <div class="tm-black-bg tm-list-item-text">
+            <h3 class="tm-list-item-name">Caffè Espresso <span class="tm-list-item-price">€2.50</span></h3>
+            <p class="tm-list-item-description">Miscela arabica di qualità superiore.</p>
+          </div>
+        </div>
+        <div class="tm-list-item">
+          <img src="img/spuma.png" alt="Spuma" class="tm-list-item-img" onerror="this.style.display='none'">
+          <div class="tm-black-bg tm-list-item-text">
+            <h3 class="tm-list-item-name">Spuma <span class="tm-list-item-price">€3.00</span></h3>
+            <p class="tm-list-item-description">Spuma chiara siciliana.</p>
+          </div>
+        </div>
+        <div class="tm-list-item">
+          <img src="img/birra.jpg" alt="Birra chiara media" class="tm-list-item-img" onerror="this.style.display='none'">
+          <div class="tm-black-bg tm-list-item-text">
+            <h3 class="tm-list-item-name">Birra chiara media <span class="tm-list-item-price">€6.50</span></h3>
+            <p class="tm-list-item-description">Spillata dal mastro birraio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
-<div class="tm-list-item">
-  <img src="img/birra.jpg" alt="Image" class="tm-list-item-img">
-  <div class="tm-black-bg tm-list-item-text">
-    <h3 class="tm-list-item-name">Birra chiara media <span class="tm-list-item-price">€6.50</span></h3>
-    <p class="tm-list-item-description">Spillata dal mastro birraio.</p>
-  </div>
-</div>
-```[cite: 2, 6, 22, 24, 27, 35]
-    <!-- end Menu Page -->
-  </div>
+
+  <footer>
+    Progetto collaborativo Git & GitHub — Gruppo A-B-C
+  </footer>
 </body>
 </html>
